@@ -20,6 +20,7 @@ New APIs are to be added as the SDK evolves.
 # Examples
 
 # API Reference
+View the Platform SDK [Java Docs] (https://cyanogenmod.github.io/cm_platform_sdk/reference/cyanogenmod/app/package-summary.html)
 
 # Submission
 
