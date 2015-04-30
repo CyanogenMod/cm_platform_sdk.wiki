@@ -29,8 +29,8 @@ Android's [ServiceManager](https://android.googlesource.com/platform/frameworks/
 
 What's beneficial of Android's ServiceManager implementation, which itself was a consequence of avoiding the [64k dex limit](https://github.com/android/platform_frameworks_base/blob/master/Android.mk#L30), is that you have the ability to start services external to the core framework jar. This is accomplished via reflection in the [SystemServiceManager#startService](https://github.com/android/platform_frameworks_base/blob/master/services/core/java/com/android/server/SystemServiceManager.java#L53).
 
+![Overview](http://android.tgbus.com/Android/UploadFiles_4504/200901/20090107090608821.jpg)
+
 Implementation like the WIFI_SERVICE which extends the base class [SystemService](https://github.com/android/platform_frameworks_base/blob/master/services/core/java/com/android/server/SystemService.java), utilize this service start to publish themselves back to ServiceManager as Binder Services via [SystemService#publishBinderService](https://github.com/android/platform_frameworks_base/blob/master/services/core/java/com/android/server/SystemService.java#L163).
 
 This allows any 3rd party to retrieve the binder service via [ServiceManager#getService](https://github.com/android/platform_frameworks_base/blob/master/core/java/android/os/ServiceManager.java#L49), and interact with it as they please while the OS handles the system services lifecycle.
-
-![Overview](http://android.tgbus.com/Android/UploadFiles_4504/200901/20090107090608821.jpg)
