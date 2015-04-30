@@ -31,4 +31,4 @@ What's beneficial of Android's ServiceManager implementation, which itself was a
 
 Implementation like the WIFI_SERVICE which extends the base class [SystemService](https://github.com/android/platform_frameworks_base/blob/master/services/core/java/com/android/server/SystemService.java), utilize this service start to publish themselves back to ServiceManager as Binder Services via [SystemService#publishBinderService](https://github.com/android/platform_frameworks_base/blob/master/services/core/java/com/android/server/SystemService.java#L163).
 
-This allows any 3rd party to retrieve the binder service via #getService, and interact with it as they please while the OS handles the system services lifecycle.
+This allows any 3rd party to retrieve the binder service via [ServiceManager#getService](https://github.com/android/platform_frameworks_base/blob/master/core/java/android/os/ServiceManager.java#L49), and interact with it as they please while the OS handles the system services lifecycle.
