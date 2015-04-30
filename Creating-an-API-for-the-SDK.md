@@ -91,7 +91,6 @@ So within the `cyanogenmod.app` namespace, create a Manager class for your inter
     import cyanogenmod.app.IDummyManager;
     
     public class DummyManager {
-        private static final String TAG = "CMStatusBarManager";
         private static IDummyManager sService;
 
         public void saySomething(String something) {
@@ -111,7 +110,7 @@ So within the `cyanogenmod.app` namespace, create a Manager class for your inter
                 return sService;
             }
             IBinder b = ServiceManager.getService("dummyservice");
-            sService = ICMStatusBarManager.Stub.asInterface(b);
+            sService = IDummyManager.Stub.asInterface(b);
             return sService;
         }
     }
