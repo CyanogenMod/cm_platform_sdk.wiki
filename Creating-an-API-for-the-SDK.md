@@ -114,3 +114,4 @@ So within the `cyanogenmod.app` namespace, create a Manager class for your inter
         }
     }
 
+Now, when you compile the SDK jar, and include it within your application, you should be able to speak directly with the bound system service.
