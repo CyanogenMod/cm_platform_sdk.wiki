@@ -37,4 +37,42 @@ This allows any 3rd party to retrieve the binder service via [ServiceManager#get
 
 The CMSDK follows a similar model to the WIFI_SERVICE, where the external service specific to the org.cyanogenmod.platform jar are started by the system server. These services are overlaid during compile time as a [string-array resource](http://review.cyanogenmod.org/#/c/96271/).
 
-For further details on Android's IPC framework, see [this wonderful presentation by Jim Huang](http://www.slideshare.net/jserv/android-ipc-mechanism)
+For further details on Android's IPC framework, see [this wonderful presentation by Jim Huang](http://www.slideshare.net/jserv/android-ipc-mechanism).
+
+## **Including your System Binder Service**
+
+The CM SDK was set up to be as simple as possible when needing to include new functionality. The approach should be one where interface AIDL's are shared between the sdk available to 3rd parties and the platform library.
+
+First, create a [Service]() which extends [SystemService]() within the library project `cm/lib/main/java/` under the `org.cyanogenmod.platform.internal` namespace.
+
+    public DummyExampleService extends SystemService {
+        public DummyExampleService(Context context) {
+            super(context);
+        }
+    }
+
+This service will be the one that's started via SystemServer, however it will not be the service which ends up being published as a binder service. For that you'll have to define a [stub implementation](http://developer.android.com/guide/components/aidl.html#Defining).
+
+A simple example for an interface to be shared between processes is shown below. This interface aidl should be created within the `cyanogenmod.app` (`src/java/cyanogenmod/app`) namespace as it will be shared with the SDK as well as the platform library.
+
+    /** @hide */
+    interface IDummyManager {
+        void say(String something);
+    }
+
+Now, declare an internal binder service within your SystemService which extends the interface aidl stub and override your declared binder methods.
+
+    public DummyExampleService extends SystemService {
+        public DummyExampleService(Context context) {
+            super(context);
+        }
+
+        private final IBinder mService = new ICMStatusBarManager.Stub() {
+            @Override
+            public void say(String something) {
+                System.out.println("Say " + something);
+            );
+        };
+    }
+
+Now that your internal service within the platform library knows how to react to `say(String something)`, we need to create the abstraction necessary for a 3rd party application to be able to utilize 
