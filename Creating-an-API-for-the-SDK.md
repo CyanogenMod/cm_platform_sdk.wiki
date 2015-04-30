@@ -34,3 +34,5 @@ What's beneficial of Android's ServiceManager implementation, which itself was a
 Implementation like the WIFI_SERVICE which extends the base class [SystemService](https://github.com/android/platform_frameworks_base/blob/master/services/core/java/com/android/server/SystemService.java), utilize this service start to publish themselves back to ServiceManager as Binder Services via [SystemService#publishBinderService](https://github.com/android/platform_frameworks_base/blob/master/services/core/java/com/android/server/SystemService.java#L163).
 
 This allows any 3rd party to retrieve the binder service via [ServiceManager#getService](https://github.com/android/platform_frameworks_base/blob/master/core/java/android/os/ServiceManager.java#L49), and interact with it as they please while the OS handles the system services lifecycle.
+
+The CMSDK follows a similar model to the WIFI_SERVICE, where the external service specific to the org.cyanogenmod.platform jar are started by the system server. These services are overlaid during compile time as a [string-array resource](http://review.cyanogenmod.org/#/c/96271/)
