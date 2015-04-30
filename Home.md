@@ -5,9 +5,6 @@ The Platform SDK provides a set of APIs that give you easy access to a variety o
 The initial set of APIs included in the SDK include:
 
 * Quick Settings Tiles API
-* Proxy API
-* Screen On Gestures API
-* Stache API
 
 New APIs are to be added as the SDK evolves.
 
