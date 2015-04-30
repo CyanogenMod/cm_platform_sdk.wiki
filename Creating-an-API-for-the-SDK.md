@@ -119,6 +119,6 @@ So within the `cyanogenmod.app` namespace, create a Manager class for your inter
 Now, recompile and push the platform library via
   `mmmp -B vendor/cmsdk`
 
-Reboot your device, run `adb shell services list` to verify that your service is available from the OS.
+Reboot your device, run `adb shell service list` to verify that your service is available from the OS.
 
 Compile the sdk library, and include it in an android application project, you should now be able to access the system service.
