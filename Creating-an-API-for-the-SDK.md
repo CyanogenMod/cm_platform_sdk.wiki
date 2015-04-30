@@ -36,3 +36,5 @@ Implementation like the WIFI_SERVICE which extends the base class [SystemService
 This allows any 3rd party to retrieve the binder service via [ServiceManager#getService](https://github.com/android/platform_frameworks_base/blob/master/core/java/android/os/ServiceManager.java#L49), and interact with it as they please while the OS handles the system services lifecycle.
 
 The CMSDK follows a similar model to the WIFI_SERVICE, where the external service specific to the org.cyanogenmod.platform jar are started by the system server. These services are overlaid during compile time as a [string-array resource](http://review.cyanogenmod.org/#/c/96271/).
+
+For further details on Android's IPC framework, see [this wonderful presentation by Jim Huang](http://www.slideshare.net/jserv/android-ipc-mechanism)
