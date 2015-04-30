@@ -51,6 +51,8 @@ First, create a [Service]() which extends [SystemService]() within the library p
         }
     }
 
+Next, [http://review.cyanogenmod.org/#/c/96594/](contribute the specific namespace for the service to the CM vendor) and provide the [sepolicy changes to make sure your service is the right context](http://review.cyanogenmod.org/#/c/96172/).
+
 This service will be the one that's started via SystemServer, however it will not be the service which ends up being published as a binder service. For that you'll have to define a [stub implementation](http://developer.android.com/guide/components/aidl.html#Defining).
 
 A simple example for an interface to be shared between processes is shown below. This interface aidl should be created within the `cyanogenmod.app` (`src/java/cyanogenmod/app`) namespace as it will be shared with the SDK as well as the platform library.
@@ -114,4 +116,9 @@ So within the `cyanogenmod.app` namespace, create a Manager class for your inter
         }
     }
 
-Now, when you compile the SDK jar, and include it within your application, you should be able to speak directly with the bound system service.
+Now, recompile and push the platform library via
+  `mmmp -B vendor/cmsdk`
+
+Reboot your device, run `adb shell services list` to verify that your service is available from the OS.
+
+Compile the sdk library, and include it in an android application project, you should now be able to access the system service.
