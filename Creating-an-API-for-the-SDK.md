@@ -67,7 +67,12 @@ Now, declare an internal binder service within your SystemService which extends 
             super(context);
         }
 
-        private final IBinder mService = new ICMStatusBarManager.Stub() {
+        @Override
+        public void onStart() {
+            publishBinderService("dummyservice", mService);
+        }
+
+        private final IBinder mService = new IDummyManager.Stub() {
             @Override
             public void say(String something) {
                 System.out.println("Say " + something);
@@ -75,4 +80,37 @@ Now, declare an internal binder service within your SystemService which extends 
         };
     }
 
-Now that your internal service within the platform library knows how to react to `say(String something)`, we need to create the abstraction necessary for a 3rd party application to be able to utilize 
+Remember to publish your internal binder service via `#publishBinderService`, with a unique key which we can fetch the service with later on.
+
+Now that your internal service within the platform library knows how to react to `say(String something)`, we need to create the abstraction necessary for a 3rd party application to be able to utilize the defined interface manager.
+
+So within the `cyanogenmod.app` namespace, create a Manager class for your interface aidl.
+
+    import cyanogenmod.app.IDummyManager;
+    
+    public class DummyManager {
+        private static final String TAG = "CMStatusBarManager";
+        private static IDummyManager sService;
+
+        public void saySomething(String something) {
+            if (sService == null) {
+                sService = getService();
+            }
+            try {
+                sService.say(something);
+            } catch (RemoteException e) {
+                //Unable to get service, fail
+            }
+        }
+
+        /** @hide */
+        public IDummyManager getService() {
+            if (sService != null) {
+                return sService;
+            }
+            IBinder b = ServiceManager.getService("dummyservice");
+            sService = ICMStatusBarManager.Stub.asInterface(b);
+            return sService;
+        }
+    }
+
