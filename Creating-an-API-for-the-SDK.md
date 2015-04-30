@@ -55,14 +55,14 @@ Next, [contribute the specific namespace for the service to the CM vendor](http:
 
 This service will be the one that's started via SystemServer, however it will not be the service which ends up being published as a binder service. For that you'll have to define a [stub implementation](http://developer.android.com/guide/components/aidl.html#Defining).
 
-A simple example for an interface to be shared between processes is shown below. This interface aidl should be created within the `cyanogenmod.app` (`src/java/cyanogenmod/app`) namespace as it will be shared with the SDK as well as the platform library.
+A simple example for an interface to be shared between processes is shown below. This interface AIDL should be created within the `cyanogenmod.app` (`src/java/cyanogenmod/app`) namespace as it will be shared with the SDK as well as the platform library.
 
     /** @hide */
     interface IDummyManager {
         void say(String something);
     }
 
-Now, declare an internal binder service within your SystemService which extends the interface aidl stub and override your declared binder methods.
+Now, declare an internal binder service within your SystemService which extends the interface AIDL stub and override your declared binder methods.
 
     public DummyExampleService extends SystemService {
         public DummyExampleService(Context context) {
@@ -86,7 +86,7 @@ Remember to publish your internal binder service via `#publishBinderService`, wi
 
 Now that your internal service within the platform library knows how to react to `say(String something)`, we need to create the abstraction necessary for a 3rd party application to be able to utilize the defined interface manager.
 
-So within the `cyanogenmod.app` namespace, create a Manager class for your interface aidl.
+So within the `cyanogenmod.app` namespace, create a Manager class for your interface AIDL.
 
     import cyanogenmod.app.IDummyManager;
     
