@@ -26,7 +26,7 @@ View the Platform SDK [Java Docs] (https://cyanogenmod.github.io/cm_platform_sdk
 
 # Support
 
-Visit the [Platform SDK Google+ community](https://plus.google.com/u/2/communities/107076114853124028585) for questions and general discussion
+Visit the [Platform SDK Google+ community](https://plus.google.com/u/2/b/117962666888533781522/communities/118315262449872554905) for questions and general discussion
 
 # FAQ
 
