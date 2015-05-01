@@ -121,3 +121,11 @@ Now, recompile and push the platform library via
 Reboot your device, run `adb shell service list` to verify that your service is available from the OS.
 
 Compile the sdk library, and include it in an android application project, you should now be able to access the system service.
+
+## **Contributing docs**
+
+Documentation updates have mostly been automated. While on the current branch in the CM SDK project, from the root android build directory, run a make for documentation on the sdk.
+
+Run `make org.cyanogenmod.platform.sdk-docs`
+
+Next, switch the active branch to `gh-pages` in the CM SDK project, copy in the new docs from `$OUT` and create a new commit. Upload the change to gerrit for review underneath the remote `gh-pages` branch.
