@@ -92,11 +92,25 @@ So within the `cyanogenmod.app` namespace, create a Manager class for your inter
     
     public class DummyManager {
         private static IDummyManager sService;
+        private static DummyManager sDummyManagerInstance;
 
-        public void saySomething(String something) {
-            if (sService == null) {
-                sService = getService();
+        private DummyManager(Context context) {
+            Context appContext = context.getApplicationContext();
+            if (appContext != null) {
+                mContext = appContext;
+            } else {
+                mContext = context;
             }
+            sService = getService();
+        }
+
+        public static DummyManager getInstance(Context context) {
+            if (sDummyManagerInstance == null) {
+                sDummyManagerInstance = new DummyManager(context);
+            }
+            return sDummyManagerInstance;
+        }
+        public void saySomething(String something) {
             try {
                 sService.say(something);
             } catch (RemoteException e) {
