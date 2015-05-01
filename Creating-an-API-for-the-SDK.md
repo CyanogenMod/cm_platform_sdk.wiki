@@ -112,6 +112,11 @@ So within the `cyanogenmod.app` namespace, create a Manager class for your inter
         }
 
         public void saySomething(String something) {
+            if (sService == null) {
+                //Not connected
+                return;
+            }
+
             try {
                 sService.say(something);
             } catch (RemoteException e) {
