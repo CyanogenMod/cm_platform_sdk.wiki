@@ -110,6 +110,7 @@ So within the `cyanogenmod.app` namespace, create a Manager class for your inter
             }
             return sDummyManagerInstance;
         }
+
         public void saySomething(String something) {
             try {
                 sService.say(something);
