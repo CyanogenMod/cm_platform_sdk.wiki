@@ -1,3 +1,5 @@
+![](https://github.com/CyanogenMod/cm_platform_sdk/blob/gh-pages/images/sdk.jpg)
+
 # Overview
 
 The Platform SDK provides a set of APIs that give you easy access to a variety of different features within CyanogenMod. The SDK exposes APIs and system level framework access in Android.
