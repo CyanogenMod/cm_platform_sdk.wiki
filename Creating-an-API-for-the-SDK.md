@@ -86,7 +86,7 @@ Remember to publish your internal binder service via `#publishBinderService`, wi
 
 Now that your internal service within the platform library knows how to react to `say(String something)`, we need to create the abstraction necessary for a 3rd party application to be able to utilize the defined interface manager.
 
-So within the `cyanogenmod.app` namespace, create a Manager class for your interface AIDL.
+So within the `cyanogenmod.*` namespace, create a Manager class for your interface AIDL.
 
     import cyanogenmod.app.IDummyManager;
     
