@@ -17,6 +17,7 @@ New APIs are to be added as the SDK evolves.
 * [[Using the SDK]]
 
 # Examples
+* [Sample code](https://github.com/CyanogenMod/cm_platform_sdk/tree/cm-12.1/samples)
 
 # API Reference
 View the Platform SDK [Java Docs] (https://cyanogenmod.github.io/cm_platform_sdk/reference/cyanogenmod/app/package-summary.html)
