@@ -21,6 +21,9 @@ New APIs are to be added as the SDK evolves.
 # API Reference
 View the Platform SDK [Java Docs] (https://cyanogenmod.github.io/cm_platform_sdk/reference/cyanogenmod/app/package-summary.html)
 
+# Testing
+* [CTS](http://wiki.cyanogenmod.org/w/CTS)
+
 # Submission
 
 # Support
