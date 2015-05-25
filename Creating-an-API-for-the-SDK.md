@@ -45,11 +45,13 @@ The CM SDK was set up to be as simple as possible when needing to include new fu
 
 First, create a [Service]() which extends [SystemService]() within the library project `cm/lib/main/java/` under the `org.cyanogenmod.platform.internal` namespace.
 
+```java
     public DummyExampleService extends SystemService {
         public DummyExampleService(Context context) {
             super(context);
         }
     }
+```
 
 Next, [contribute the specific namespace for the service to the CM vendor](http://review.cyanogenmod.org/#/c/96594/) and provide the [sepolicy changes to make sure your service is the right context](http://review.cyanogenmod.org/#/c/96172/).
 
@@ -57,13 +59,16 @@ This service will be the one that's started via SystemServer, however it will no
 
 A simple example for an interface to be shared between processes is shown below. This interface AIDL should be created within the `cyanogenmod.app` (`src/java/cyanogenmod/app`) namespace as it will be shared with the SDK as well as the platform library.
 
+```java
     /** @hide */
     interface IDummyManager {
         void say(String something);
     }
+```
 
 Now, declare an internal binder service within your SystemService which extends the interface AIDL stub and override your declared binder methods.
 
+```java
     public DummyExampleService extends SystemService {
         public DummyExampleService(Context context) {
             super(context);
@@ -81,6 +86,7 @@ Now, declare an internal binder service within your SystemService which extends 
             );
         };
     }
+```
 
 Remember to publish your internal binder service via `#publishBinderService`, with a unique key which we can fetch the service with later on.
 
@@ -88,6 +94,7 @@ Now that your internal service within the platform library knows how to react to
 
 So within the `cyanogenmod.*` namespace, create a Manager class for your interface AIDL.
 
+```java
     import cyanogenmod.app.IDummyManager;
     
     public class DummyManager {
@@ -134,6 +141,7 @@ So within the `cyanogenmod.*` namespace, create a Manager class for your interfa
             return sService;
         }
     }
+```
 
 Now, recompile and push the platform library via
   `mmmp -B vendor/cmsdk`
