@@ -28,9 +28,9 @@ View the Platform SDK [Java Docs] (https://cyanogenmod.github.io/cm_platform_sdk
 
 # Submission
 
+Code is submitted and reviewed on Gerrit as per all CM projects
+http://review.cyanogenmod.org
+
 # Support
 
 Visit the [Platform SDK Google+ community](https://plus.google.com/communities/118315262449872554905 ) for questions and general discussion
-
-# FAQ
-
