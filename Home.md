@@ -14,7 +14,7 @@ New APIs are to be added as the SDK evolves.
 
 * [[Setup]]
 * [[Creating an API for the SDK]]
-* [[Using the SDK]]
+* Using the SDK (See Examples below)
 
 # Examples
 * [Sample code](https://github.com/CyanogenMod/cm_platform_sdk/tree/cm-12.1/samples)
