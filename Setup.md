@@ -1,5 +1,5 @@
 **June 25 2015**
-Please note the below instructions will change. The jar file below targets the current API level.
+Please note the below instructions will change. The sdk jar file below targets specific API versions from the framework.
 
 To retrieve the API level of the framework on your CM device, run
 
