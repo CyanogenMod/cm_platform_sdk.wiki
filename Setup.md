@@ -1,5 +1,9 @@
 **June 25 2015**
-Please note the below instructions will change. The jar file below is API level 1. 
+Please note the below instructions will change. The jar file below targets the current API level.
+
+To retrieve the API level of the framework on your CM device, run
+
+```adb shell getprop ro.cm.build.version.plat.sdk```
 
 1. Download and install Android Studio
 2. Download the Cyanogen Platform SDK jar here: 
