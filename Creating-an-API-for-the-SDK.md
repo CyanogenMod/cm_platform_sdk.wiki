@@ -155,16 +155,19 @@ Compile the sdk library, and include it in an android application project, you s
 The CyanogenMod build system now contains means of verifying the current API vs the release via the internal checkapi mechanism in the Android tree.
 
 To run checkapi for the CyanogenMod framework & sdk:
+
 `make checkapi-cm`
 
 This will compare the generated api text from the current stubs in `$OUT` against the latest release api text in `prebuilts/cmsdk`. If there is any variance, the verification will fail.
 
 If you do however want to modify the underlying API and method signatures for the platform, then you need to run the command to update the CyanogenMod framework api:
+
 `make update-cm-api`
 
 This will generate [cm_current.txt](https://github.com/CyanogenMod/cm_platform_sdk/blob/cm-12.1/api/cm_current.txt), which is a api text file based off the stubs in the `$OUT` directory. Once you've made these changes, and generated the api text, you need to then further prepare them for release.
 
 To generate api text file for the latest release api version:
+
 `make update-cm-prebuilts-latest-public-api`
 
 This will update the `prebuilts/cmsdk/api/N.txt` file (where N is api level).
