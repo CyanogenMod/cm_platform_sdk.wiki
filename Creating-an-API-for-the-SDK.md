@@ -150,6 +150,25 @@ Reboot your device, run `adb shell service list` to verify that your service is 
 
 Compile the sdk library, and include it in an android application project, you should now be able to access the system service.
 
+## **Updating & Verifying the API**
+
+The CyanogenMod build system now contains means of verifying the current API vs the release via the internal checkapi mechanism in the Android tree.
+
+To run checkapi for the CyanogenMod framework & sdk:
+`make checkapi-cm`
+
+This will compare the generated api text from the current stubs in `$OUT` against the latest release api text in `prebuilts/cmsdk`. If there is any variance, the verification will fail.
+
+If you do however want to modify the underlying API and method signatures for the platform, then you need to run the command to update the CyanogenMod framework api:
+`make update-cm-api`
+
+This will generate [cm_current.txt](https://github.com/CyanogenMod/cm_platform_sdk/blob/cm-12.1/api/cm_current.txt), which is a api text file based off the stubs in the `$OUT` directory. Once you've made these changes, and generated the api text, you need to then further prepare them for release.
+
+To generate api text file for the latest release api version:
+`make update-cm-prebuilts-latest-public-api`
+
+This will update the `prebuilts/cmsdk/api/N.txt` file (where N is api level).
+
 ## **Contributing docs**
 
 Documentation updates have mostly been automated. While on the current branch in the CM SDK project, from the root android build directory, run a make for documentation on the sdk.
