@@ -13,6 +13,7 @@ New APIs are to be added as the SDK evolves.
 # Getting Started
 
 * [[Setup]]
+* [[API Guides]]
 * [[Creating an API for the SDK]]
 * Using the SDK (See Examples below)
 
