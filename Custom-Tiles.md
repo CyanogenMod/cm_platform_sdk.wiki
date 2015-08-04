@@ -145,3 +145,6 @@ CMStatusBarManager.getInstance(this)
 You end up with a remoteviews with a custom button that launches an external site!
 
 <img src="http://i.imgur.com/g9GSHDY.gif" width="320">
+
+
+For further details about the capabilities for the CustomTile API, see the [javadoc](https://cyanogenmod.github.io/cm_platform_sdk/reference/cyanogenmod/app/CustomTile.html) for it.
