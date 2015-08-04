@@ -1,4 +1,4 @@
 # API Guides
 * [[Compatibility]]
-* Tiles
+* [[Custom Tiles]]
 * Profiles
