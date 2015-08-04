@@ -37,3 +37,5 @@ To set the profile to be the primary active profile, you can trigger this by cal
 UUID profileUuid = profile.getUuid()
 ProfileManager.getInstance(this).setActiveProfile(profileUuid);
 ```
+
+For further details about the capabilities for the Profiles API, see the [javadoc](https://cyanogenmod.github.io/cm_platform_sdk/reference/cyanogenmod/app/Profile.html) for it.
