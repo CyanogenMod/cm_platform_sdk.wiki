@@ -51,3 +51,18 @@ public void testCustomTileBuilderOnClickIntent() {
 
 The above assertion simply tests that the pending intent we're passing in actually comes out of the built custom tile object as expected.
 
+## Verifying your service
+
+The simplest test is to verify that your service is set up correctly and will be exposed to third parties during runtime on CyanogenMod.
+
+A brief example [here](https://github.com/CyanogenMod/cm_platform_sdk/blob/cm-12.1/tests/src/org/cyanogenmod/tests/customtiles/unit/CMStatusBarManagerTest.java#L43):
+
+```java
+@SmallTest
+public void testManagerServiceIsAvailable() {
+    ICMStatusBarManager icmStatusBarManager = mCMStatusBarManager.getService();
+    assertNotNull(icmStatusBarManager);
+}
+```
+
+The above test does a simple call to the CMStatusBarManager to retrieve its bound service, stores it within the AIDL where the interface is defined, and verifies that the object isn't null.
