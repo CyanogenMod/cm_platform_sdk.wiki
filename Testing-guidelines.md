@@ -1,1 +1,33 @@
-# TODO
+# Parceling
+
+Since we need to maintain compatibility with respect to variances in CMSDK vs CM Framework versions, and we can't rely on runtime stubs like AOSP, we've adopted a "header" for any parcels which are sent over IPC. This header is fairly straightforward and is generously borrowed from the implementation in [DashClock](https://github.com/romannurik/dashclock/blob/8d9581d410a2f488d30cfb5a5525630e3f54160b/api/src/main/java/com/google/android/apps/dashclock/api/ExtensionData.java#L75). 
+
+Since we rely so heavily on making sure that custom objects can pass over IPC correctly, our testing paradigms needs to enforce this.
+
+A quick example is shown ([from](https://github.com/CyanogenMod/cm_platform_sdk/blob/cm-12.1/tests/src/org/cyanogenmod/tests/customtiles/unit/CustomTileTest.java#L68)):
+```java
+@SmallTest
+public void testCustomTileOnSettingsClickIntentUnravelFromParcel() {
+    Intent intent = new Intent(mContext, DummySettings.class);
+    CustomTile expectedCustomTile = new CustomTile.Builder(mContext)
+        .setOnSettingsClickIntent(intent)
+        .build();
+
+    // Write to parcel
+    Parcel parcel = Parcel.obtain();
+    expectedCustomTile.writeToParcel(parcel, 0);
+
+    // Rewind
+    parcel.setDataPosition(0);
+
+    // Verify data when unraveling
+    CustomTile fromParcel = CustomTile.CREATOR.createFromParcel(parcel);
+
+    assertNotNull(fromParcel.onSettingsClick);
+    assertEquals(expectedCustomTile.onSettingsClick.toString(),
+            fromParcel.onSettingsClick.toString());
+}
+```
+
+As you can see, we populate the members we want to test when sending over IPC. Instead of directly sending the parcel over IPC, and mocking out way too many things, we cheat a bit. Take the custom object, write it to a parcel, rewind the parcel to its original data position and leverage the custom objects CREATOR to recreate a new Object for comparison.
+
