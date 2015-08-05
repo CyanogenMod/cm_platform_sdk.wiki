@@ -39,3 +39,23 @@ ProfileManager.getInstance(this).setActiveProfile(profileUuid);
 ```
 
 For further details about the capabilities for the Profiles API, see the [javadoc](https://cyanogenmod.github.io/cm_platform_sdk/reference/cyanogenmod/app/Profile.html) for it.
+
+## Leveraging a ProfileTrigger
+
+For the instances where you want to trigger a Profile based off of an environment change as defined by [Profile.TriggerType](https://cyanogenmod.github.io/cm_platform_sdk/reference/cyanogenmod/app/Profile.TriggerType.html) you can set a specific [ProfileTrigger](https://cyanogenmod.github.io/cm_platform_sdk/reference/cyanogenmod/app/Profile.ProfileTrigger.html) on your Profile.
+
+To create a ProfileTrigger you'll need to populate 4 parameters, for something like a trigger based off of a WiFi access point, you can follow the model below:
+
+```java
+   int triggerType = Profile.TriggerType.WIFI;         // This is a wifi trigger
+   int triggerId = trigger.getSSID();                  // Use the AP's SSID as identifier
+   String triggerName = trigger.getTitle();            // Use the AP's name as the trigger name
+   int triggerState = Profile.TriggerState.ON_CONNECT; // On Connect of this, trigger
+
+   Profile.ProfileTrigger profileTrigger =
+           new Profile.ProfileTrigger(triggerType, triggerId, triggerState, triggerName);
+```
+
+As you can see we set the TriggerType as WiFI, set the SSID as the triggerId (for tracking), set the title of the access point as the triggerName, and then finally declare that we want to be "triggered" when an ON_CONNECT is given for the access point.
+
+A quick sample of creating a Profile which triggers based off of when you connect to the first available AP can be found [here](https://github.com/CyanogenMod/cm_platform_sdk/tree/cm-12.1/samples/profiles).
