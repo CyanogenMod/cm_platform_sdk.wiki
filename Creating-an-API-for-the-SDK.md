@@ -150,6 +150,72 @@ Reboot your device, run `adb shell service list` to verify that your service is 
 
 Compile the sdk library, and include it in an android application project, you should now be able to access the system service.
 
+## Handling Custom Objects and IPC calls
+
+Since we need to maintain compatibility with respect to variances in CMSDK vs CM Framework versions, and we can't rely on runtime stubs like AOSP, we've adopted a "header" for any parcels which are sent over IPC. This header is fairly straightforward and is generously borrowed from the implementation in [DashClock](https://github.com/romannurik/dashclock/blob/8d9581d410a2f488d30cfb5a5525630e3f54160b/api/src/main/java/com/google/android/apps/dashclock/api/ExtensionData.java#L75).
+
+A quick example for a Dummy object is shown below:
+
+```java
+public class DummyObject implements Parcelable {
+
+    private String someMember;
+
+    /**
+     * Unflatten the DummyObject from a parcel.
+     */
+    public DummyObject(Parcel parcel) {
+        // Read parcelable version, make sure to define explicit changes
+        // within {@link Build.PARCELABLE_VERSION);
+        int parcelableVersion = parcel.readInt();
+        int parcelableSize = parcel.readInt();
+        int startPosition = parcel.dataPosition();
+
+        // Pattern here is that all new members should be added to the end of
+        // the writeToParcel method. Then we step through each version, until the latest
+        // API release to help unravel this parcel
+        if (parcelableVersion >= Build.CM_VERSION_CODES.APRICOT) {
+            if (parcel.readInt() != 0) {
+                this.someMember = parcel.readString();
+            }
+        }
+
+        // We set the data position so the receiving end knows our length and start
+        // explicitly
+        parcel.setDataPosition(startPosition + parcelableSize);
+    }
+
+   @Override
+    public void writeToParcel(Parcel out, int flags) {
+        // Write parcelable version, make sure to define explicit changes
+        // within {@link Build.PARCELABLE_VERSION);
+        out.writeInt(Build.PARCELABLE_VERSION);
+
+        // Inject a placeholder that will store the parcel size from this point on
+        // (not including the size itself).
+        int sizePosition = out.dataPosition();
+        out.writeInt(0);
+        int startPosition = out.dataPosition();
+
+        // ==== APRICOT =====
+        if (someMember != null) {
+            out.writeInt(1);
+            out.writeString(someMember);
+        } else {
+            out.writeInt(0);
+        }
+
+        // Go back and write size
+        int parcelableSize = out.dataPosition() - startPosition;
+        out.setDataPosition(sizePosition);
+        out.writeInt(parcelableSize);
+        out.setDataPosition(startPosition + parcelableSize);
+    }
+}
+```
+
+The common pattern that should be applied here is that we always need to respect [Build.PARCELABLE_VERSION](https://github.com/CyanogenMod/cm_platform_sdk/blob/cm-12.1/src/java/cyanogenmod/os/Build.java#L39), and it should be the first item written and read **ALWAYS**. This makes sure that the rest of the pattern of writing size and writing start position is followed correctly. On the receiving end, you can then unravel the parcel incrementally based off of the API version and how long each Parcelable itself is.
+
 ## **Updating & Verifying the API**
 
 The CyanogenMod build system now contains means of verifying the current API vs the release via the internal checkapi mechanism in the Android tree.
