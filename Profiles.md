@@ -47,13 +47,13 @@ For the instances where you want to trigger a Profile based off of an environmen
 To create a ProfileTrigger you'll need to populate 4 parameters, for something like a trigger based off of a WiFi access point, you can follow the model below:
 
 ```java
-   int triggerType = Profile.TriggerType.WIFI;         // This is a wifi trigger
-   int triggerId = trigger.getSSID();                  // Use the AP's SSID as identifier
-   String triggerName = trigger.getTitle();            // Use the AP's name as the trigger name
-   int triggerState = Profile.TriggerState.ON_CONNECT; // On Connect of this, trigger
+int triggerType = Profile.TriggerType.WIFI;         // This is a wifi trigger
+int triggerId = trigger.getSSID();                  // Use the AP's SSID as identifier
+String triggerName = trigger.getTitle();            // Use the AP's name as the trigger name
+int triggerState = Profile.TriggerState.ON_CONNECT; // On Connect of this, trigger
 
-   Profile.ProfileTrigger profileTrigger =
-           new Profile.ProfileTrigger(triggerType, triggerId, triggerState, triggerName);
+Profile.ProfileTrigger profileTrigger =
+        new Profile.ProfileTrigger(triggerType, triggerId, triggerState, triggerName);
 ```
 
 As you can see we set the TriggerType as WiFI, set the SSID as the triggerId (for tracking), set the title of the access point as the triggerName, and then finally declare that we want to be "triggered" when an ON_CONNECT is given for the access point.
