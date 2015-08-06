@@ -2,3 +2,4 @@
 * [[Compatibility]]
 * [[Custom Tiles]]
 * [[Profiles]]
+* [[System Settings]]
