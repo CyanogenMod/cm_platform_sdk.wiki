@@ -52,7 +52,7 @@ This is essentially the same as selecting one of the three buttons in the system
 
 Note: This is a system or signature only permission and cannot be used by third party applications.
 
-To use these network APIs from `SettingsManager`, your application must first declare the [reboot permission](http://developer.android.com/reference/android/Manifest.permission.html#REBOOT) in AndroidManifest.xml:
+To use these actions from `SettingsManager`, your application must first declare the [reboot permission](http://developer.android.com/reference/android/Manifest.permission.html#REBOOT) in AndroidManifest.xml:
 
 ```xml
 <uses-permission android:name="android.permission.REBOOT" />
