@@ -3,3 +3,4 @@
 * [[Custom Tiles]]
 * [[Profiles]]
 * [[System Settings]]
+* [[CyanogenMod-Alarm-Clock]]
