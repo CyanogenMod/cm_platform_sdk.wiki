@@ -10,7 +10,7 @@ First, your application must first declare the [set alarm permission](http://dev
 <uses-permission android:name="android.permission.SET_ALARM" />
 ```
 
-To create a new alarm, call [createIntent(context)](https://cyanogenmod.github.io/cm_platform_sdk/reference/cyanogenmod/alarmclock/CyanogenModAlarmClock.html#createAlarmIntent(android.content.Context)) to construct an Intent with the [set alarm action](http://developer.android.com/reference/android/provider/AlarmClock.html#ACTION_SET_ALARM). Then, specify the time and other options following the instructions for the extras referenced in the [set alarm action](http://developer.android.com/reference/android/provider/AlarmClock.html#ACTION_SET_ALARM).
+To create a new alarm, call [createIntent(context)](https://cyanogenmod.github.io/cm_platform_sdk/reference/cyanogenmod/alarmclock/CyanogenModAlarmClock.html#createAlarmIntent(android.content.Context)) to construct an Intent with the [set alarm action](http://developer.android.com/reference/android/provider/AlarmClock.html#ACTION_SET_ALARM). Then, specify the time and other options following the instructions for the extras referenced in the [set alarm action](http://developer.android.com/reference/android/provider/AlarmClock.html#ACTION_SET_ALARM). This Intent is guaranteed to be delivered to the system Clock application.
 
 ```java
 Intent intent = CyanogenModAlarmClock.createAlarmIntent(CMAlarmClockTest.this);
