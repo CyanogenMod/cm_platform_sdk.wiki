@@ -52,3 +52,20 @@ if (allAlarms != null && !allAlarms.isClosed()) {
    allAlarms.close();
 }
 ```
+
+## Enabling or Disabling Existing Alarms
+
+First, your application must first declare the [modify alarms permission](https://cyanogenmod.github.io/cm_platform_sdk/reference/cyanogenmod/alarmclock/CyanogenModAlarmClock.html#MODIFY_ALARMS_PERMISSION) in AndroidManifest.xml:
+
+```xml
+<uses-permission android:name="cyanogenmod.alarmclock.MODIFY_ALARMS" />
+```
+
+To set an alarm to enabled or disabled, just construct an Intent with the appropriate extras from [CyanogenModAlarmClock](https://cyanogenmod.github.io/cm_platform_sdk/reference/cyanogenmod/alarmclock/CyanogenModAlarmClock.html) to specify the id and desired state. You can retrieve the rows containing alarms and their IDs by querying the ClockProvider as specified above. By calling startActivity with this Intent, the Clock application will perform the modification for you, as long as you hold the MODIFY_ALARMS permission.
+
+```java
+Intent intent = new Intent(CyanogenModAlarmClock.ACTION_SET_ALARM_ENABLED);
+intent.putExtra(CyanogenModAlarmClock.EXTRA_ALARM_ID, alarmId);
+intent.putExtra(CyanogenModAlarmClock.EXTRA_ENABLED, true);
+startActivity(intent);
+```
