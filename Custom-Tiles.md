@@ -17,6 +17,11 @@ A CustomTile object must contain the following:
 * A label, set by [setLabel()](https://cyanogenmod.github.io/cm_platform_sdk/reference/cyanogenmod/app/CustomTile.Builder.html#setLabel(int))
 * Description text, set by [setContentDescription()](https://cyanogenmod.github.io/cm_platform_sdk/reference/cyanogenmod/app/CustomTile.Builder.html#setContentDescription(int))
 
+To use these Custom Tile API, your application must first declare the [publish custom tile permission](https://cyanogenmod.github.io/cm_platform_sdk/reference/cyanogenmod/platform/Manifest.permission.html#PUBLISH_CUSTOM_TILE) in AndroidManifest.xml:
+
+```xml
+<uses-permission android:name="cyanogenmod.permission.PUBLISH_CUSTOM_TILE" />
+```
 ## Creating a simple toggle tile
 
 The following snippet illustrates a simple custom tile that specifies an intent to be broadcasted when the user clicks the tile.
