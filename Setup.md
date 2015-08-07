@@ -1,16 +1,38 @@
-**June 25 2015**
-Please note the below instructions will change. The sdk jar file below targets specific API versions from the framework.
+1. Download and install Android Studio
+
+2. Figure out what API level your device supports
 
 To retrieve the API level of the framework on your CM device, run
 
 ```adb shell getprop ro.cm.build.version.plat.sdk```
 
-1. Download and install Android Studio
-2. Download the Cyanogen Platform SDK jar here: 
+3. Set up the Android studio project to pull in the sdk jar
 
-https://github.com/CyanogenMod/android_prebuilts_cmsdk/tree/master/current
+Within `build.gradle` make sure your `repositories` list sonatype OSS repos
 
-3. Include the jar as a library in your project
+```
+repositories {
+    maven {
+        url "https://oss.sonatype.org/content/repositories/snapshots/"
+    }
+}
+```
+
+To target the current release (for retail devices), set your `dependency` for `1.0-SNAPSHOT`
+
+```
+dependencies {
+    compile 'org.cyanogenmod:platform.sdk:1.0-SNAPSHOT'
+}
+```
+
+Likewise, you can target the `future` or `development` branch by setting your `dependencies` for `2.0-SNAPSHOT`
+
+```
+dependencies {
+    compile 'org.cyanogenmod:platform.sdk:2.0-SNAPSHOT'
+}
+```
 
 **Setting up a device**
 
