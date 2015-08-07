@@ -12,7 +12,7 @@ To retrieve the API level of the framework on your CM device, run
 
 Within `build.gradle` make sure your `repositories` list sonatype OSS repos
 
-```
+```gradle
 repositories {
     maven {
         url "https://oss.sonatype.org/content/repositories/snapshots/"
@@ -22,7 +22,7 @@ repositories {
 
 To target the current release (for retail devices), set your `dependency` for `1.0-SNAPSHOT`
 
-```
+```gradle
 dependencies {
     compile 'org.cyanogenmod:platform.sdk:1.0-SNAPSHOT'
 }
@@ -30,7 +30,7 @@ dependencies {
 
 Likewise, you can target the `future` or `development` branch by setting your `dependencies` for `2.0-SNAPSHOT`
 
-```
+```gradle
 dependencies {
     compile 'org.cyanogenmod:platform.sdk:2.0-SNAPSHOT'
 }
