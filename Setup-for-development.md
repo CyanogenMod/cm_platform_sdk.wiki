@@ -1,5 +1,3 @@
-## Setting up for development
-
 ### 1. Download and install Android Studio
 
 Find the Android Studio download for your OS [here](http://developer.android.com/tools/studio/index.html)
