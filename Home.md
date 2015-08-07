@@ -4,12 +4,6 @@
 
 The Platform SDK provides a set of APIs that give you easy access to a variety of different features within CyanogenMod. The SDK exposes APIs and system level framework access in Android.
 
-The initial set of APIs included in the SDK include:
-
-* Quick Settings Tiles API
-
-New APIs are to be added as the SDK evolves.
-
 # Getting Started
 
 * [[Setup for development]]
