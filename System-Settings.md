@@ -6,7 +6,7 @@ Using the CM Platform SDK [SettingsManager](https://cyanogenmod.github.io/cm_pla
 In your application, retrieve an instance of [SettingsManager](https://cyanogenmod.github.io/cm_platform_sdk/reference/cyanogenmod/app/SettingsManager.html) as shown below:
 
 ```java
-settingsManager = SettingsManager.getInstance(this);
+SettingsManager settingsManager = SettingsManager.getInstance(this);
 ```
 
 Using this SettingsManager instance, you can call the supported methods like so:
