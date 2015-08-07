@@ -6,7 +6,7 @@ The Platform SDK provides a set of APIs that give you easy access to a variety o
 
 # Getting Started
 
-* [[Setup for development]]
+* [[Setup for Development]]
 * [[API Guides]]
 * [[Creating an API for the SDK]]
 
@@ -18,7 +18,7 @@ View the Platform SDK [Java Docs] (https://cyanogenmod.github.io/cm_platform_sdk
 
 # Testing
 * [[Testing Guidelines]]
-* [Testing package](https://github.com/CyanogenMod/cm_platform_sdk/tree/cm-12.1/tests)
+* [Testing Package](https://github.com/CyanogenMod/cm_platform_sdk/tree/cm-12.1/tests)
 * [CTS](http://wiki.cyanogenmod.org/w/CTS)
 
 # Submission
