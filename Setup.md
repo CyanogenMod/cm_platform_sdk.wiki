@@ -1,16 +1,16 @@
-# Setting up for development
+## Setting up for development
 
-## 1. Download and install Android Studio
+### 1. Download and install Android Studio
 
 Find the Android Studio download for your OS [here](http://developer.android.com/tools/studio/index.html)
 
-## 2. Figure out what API level your device supports
+### 2. Figure out what API level your device supports
 
 To retrieve the API level of the framework on your CM device, run
 
 ```adb shell getprop ro.cm.build.version.plat.sdk```
 
-## 3. Set up the Android studio project to pull in the sdk jar
+### 3. Set up the Android studio project to pull in the sdk jar
 
 Within `build.gradle` make sure your `repositories` list sonatype OSS repos
 
@@ -38,7 +38,7 @@ dependencies {
 }
 ```
 
-# Setting up a device
+## Setting up a device
 
 1.  Locate your phone on and [download a nightly build from the CM download site.](http://download.cyanogenmod.org/?type=nightly). You'll want a CM12.1 nightly build from May 20th or later.
 
