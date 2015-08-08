@@ -12,6 +12,9 @@ A Profile object must contain the following:
 * An identifying name, set by [setName()](https://cyanogenmod.github.io/cm_platform_sdk/reference/cyanogenmod/app/Profile.html#setName(java.lang.String))
 * A [Profile.Type](https://cyanogenmod.github.io/cm_platform_sdk/reference/cyanogenmod/app/Profile.Type.html), set by [setProfileType()](https://cyanogenmod.github.io/cm_platform_sdk/reference/cyanogenmod/app/Profile.html#setProfileType(int))
 
+
+To use these Profiles API, your application must first declare the [write settings permission](http://developer.android.com/reference/android/Manifest.permission.html#WRITE_SETTINGS) in AndroidManifest.xml.
+
 ## Creating and adding a simple Profile
 
 The snippet below details how to create a [Profile](https://cyanogenmod.github.io/cm_platform_sdk/reference/cyanogenmod/app/Profile.html) object that overrides the devices ring mode settings to be muted.
