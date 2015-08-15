@@ -15,6 +15,10 @@ A Profile object must contain the following:
 
 To use these Profiles API, your application must first declare the [write settings permission](http://developer.android.com/reference/android/Manifest.permission.html#WRITE_SETTINGS) in AndroidManifest.xml.
 
+```xml
+<uses-permission android:name="android.permission.WRITE_SETTINGS" />
+```
+
 ## Creating and adding a simple Profile
 
 The snippet below details how to create a [Profile](https://cyanogenmod.github.io/cm_platform_sdk/reference/cyanogenmod/app/Profile.html) object that overrides the devices ring mode settings to be muted.
