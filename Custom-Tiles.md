@@ -51,7 +51,7 @@ CustomTile customTile = new CustomTile.Builder(this)
 
 //Publish our tile to the status bar panel with CUSTOM_TILE_ID defined elsewhere
 CMStatusBarManager.getInstance(this)
-        .publishTile(CUSTOM_TILE_ID, mCustomTile);
+        .publishTile(CUSTOM_TILE_ID, customTile);
 ```
 
 Then we define our receiver for the broadcast to receive the action and toggle the state of the tile, publishing updates as needed.
