@@ -57,7 +57,7 @@ Next, [contribute the specific namespace for the service to the CM vendor](http:
 
 This service will be the one that's started via SystemServer, however it will not be the service which ends up being published as a binder service. For that you'll have to define a [stub implementation](http://developer.android.com/guide/components/aidl.html#Defining).
 
-A simple example for an interface to be shared between processes is shown below. This interface AIDL should be created within the `cyanogenmod.app` (`src/java/cyanogenmod/app`) namespace as it will be shared with the SDK as well as the platform library.
+A simple example for an interface to be shared between processes is shown below. This interface AIDL should be created within the `cyanogenmod` (`src/java/cyanogenmod`) namespace as it will be shared with the SDK as well as the platform library.
 
 ```java
     /** @hide */
