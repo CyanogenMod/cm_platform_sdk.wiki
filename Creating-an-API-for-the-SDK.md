@@ -19,7 +19,6 @@ Prior to contributing, reference the links below for an introduction on best pra
 * [Code Style](https://source.android.com/source/code-style.html)
 * [Life of a Patch] (https://source.android.com/source/life-of-a-patch.html)
 * [Viewing Changes](http://review.cyanogenmod.org/#/dashboard/self)
-* [[Integration Testing]]
 
 ## **Understanding the structure**
 
