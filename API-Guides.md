@@ -2,5 +2,5 @@
 * [[Compatibility]]
 * [[Custom Tiles]]
 * [[Profiles]]
-* [[System Settings]]
+* [[Simple Settings Interfaces]]
 * [[CyanogenMod Alarm Clock]]
