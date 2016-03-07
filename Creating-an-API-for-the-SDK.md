@@ -218,7 +218,7 @@ The common pattern that should be applied here is that we always need to respect
 ## **Providing Tests and viewing code coverage**
 
 To see best practices for providing tests and viewing code coverage, see the Testing Guidelines wiki:
-[Testing guidelines]
+[[Testing guidelines]]
 
 ## **Updating & Verifying the API**
 
