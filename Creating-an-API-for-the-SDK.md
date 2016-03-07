@@ -215,6 +215,11 @@ public class DummyObject implements Parcelable {
 
 The common pattern that should be applied here is that we always need to respect [Build.PARCELABLE_VERSION](https://github.com/CyanogenMod/cm_platform_sdk/blob/cm-12.1/src/java/cyanogenmod/os/Build.java#L39), and it should be the first item written and read **ALWAYS**. This makes sure that the rest of the pattern of writing size and writing start position is followed correctly. On the receiving end, you can then unravel the parcel incrementally based off of the API version and how long each Parcelable itself is.
 
+## **Providing Tests and viewing code coverage**
+
+To see best practices for providing tests and viewing code coverage, see the Testing Guidelines wiki:
+[Testing guidelines]
+
 ## **Updating & Verifying the API**
 
 The CyanogenMod build system now contains means of verifying the current API vs the release via the internal checkapi mechanism in the Android tree.
