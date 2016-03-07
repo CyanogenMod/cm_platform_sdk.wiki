@@ -1,5 +1,14 @@
 # Testing Best Practices
 
+## Viewing test coverage
+Within the CM build system, you can manually generate code coverage reports by leveraging the CTS api
+coverage mechanism. This allows you to view the current test coverage within the cmsdk's test package for all public interfaces that are defined in the api stubs.
+
+To invoke:
+```make cmsdk-test-coverage```
+
+The resulting html page will be within `$OUT/host/<host arch>/cmsdk-api-coverage` as `test-coverage.html`
+
 ## Parceling
 Since we need to maintain compatibility with respect to variances in CMSDK vs CM Framework versions, and we can't rely on runtime stubs like AOSP, we've adopted a "header" for any parcels which are sent over IPC. This header is fairly straightforward and is generously borrowed from the implementation in [DashClock](https://github.com/romannurik/dashclock/blob/8d9581d410a2f488d30cfb5a5525630e3f54160b/api/src/main/java/com/google/android/apps/dashclock/api/ExtensionData.java#L75). 
 
