@@ -4,7 +4,8 @@
 Within the CM build system, you can manually generate code coverage reports by leveraging the CTS api
 coverage mechanism. This allows you to view the current test coverage within the cmsdk's test package for all public interfaces that are defined in the api stubs.
 
-To invoke:
+To invoke, make the target for cmsdk test coverage from the root of the tree:
+
 ```make cmsdk-test-coverage```
 
 The resulting html page will be within `$OUT/host/<host arch>/cmsdk-api-coverage` as `test-coverage.html`
