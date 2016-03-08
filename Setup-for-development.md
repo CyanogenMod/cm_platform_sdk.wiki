@@ -18,7 +18,7 @@ Our stable releases are mirrored in [Maven Central](http://search.maven.org/#sea
 
 ```gradle
 dependencies {
-    compile 'org.cyanogenmod:platform.sdk:2.0'
+    compile 'org.cyanogenmod:platform.sdk:4.+'
 }
 ```
 
@@ -38,7 +38,7 @@ You can target the `future` or `development` branch by setting your `dependencie
 
 ```gradle
 dependencies {
-    compile 'org.cyanogenmod:platform.sdk:3.0-SNAPSHOT'
+    compile 'org.cyanogenmod:platform.sdk:5.0-SNAPSHOT'
 }
 ```
 
