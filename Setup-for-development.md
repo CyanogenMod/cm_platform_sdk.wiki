@@ -34,7 +34,7 @@ repositories {
 }
 ```
 
-You can target the `future` or `development` branch by setting your `dependencies` for `3.0-SNAPSHOT`
+You can target the `future` or `development` branch by setting your `dependencies` for `5.0-SNAPSHOT`
 
 ```gradle
 dependencies {
