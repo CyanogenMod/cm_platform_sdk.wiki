@@ -11,14 +11,14 @@ The Platform SDK provides a set of APIs that give you easy access to a variety o
 * [[Creating an API for the SDK]]
 
 # Examples
-* [Sample code](https://github.com/CyanogenMod/cm_platform_sdk/tree/cm-12.1/samples)
+* [Sample code](https://github.com/CyanogenMod/cm_platform_sdk/tree/cm-13.0/samples)
 
 # API Reference
 View the Platform SDK [Java Docs] (https://cyanogenmod.github.io/cm_platform_sdk/reference/classes.html)
 
 # Testing
 * [[Testing Guidelines]]
-* [Testing Package](https://github.com/CyanogenMod/cm_platform_sdk/tree/cm-12.1/tests)
+* [Testing Package](https://github.com/CyanogenMod/cm_platform_sdk/tree/cm-13.0/tests)
 * [CTS](http://wiki.cyanogenmod.org/w/CTS)
 
 # Submission
