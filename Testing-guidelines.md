@@ -65,7 +65,7 @@ The above assertion simply tests that the pending intent we're passing in actual
 
 The simplest test is to verify that your service is set up correctly and will be exposed to third parties during runtime on CyanogenMod.
 
-A brief example [here](https://github.com/CyanogenMod/cm_platform_sdk/blob/cm-12.1/tests/src/org/cyanogenmod/tests/customtiles/unit/CMStatusBarManagerTest.java#L43):
+A brief example [here](https://github.com/CyanogenMod/cm_platform_sdk/blob/cm-13.0/tests/src/org/cyanogenmod/tests/customtiles/unit/CMStatusBarManagerTest.java#L43):
 
 ```java
 @SmallTest
