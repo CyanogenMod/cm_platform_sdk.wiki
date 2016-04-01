@@ -151,7 +151,7 @@ Compile the sdk library, and include it in an android application project, you s
 
 ## Handling Custom Objects and IPC calls
 
-Since we need to maintain compatibility with respect to variances in CMSDK vs CM Framework versions, and we can't rely on runtime stubs like AOSP, we've adopted a "header" for any parcels which are sent over IPC. This header is fairly straightforward and is generously borrowed from the implementation in [DashClock](https://github.com/romannurik/dashclock/blob/8d9581d410a2f488d30cfb5a5525630e3f54160b/api/src/main/java/com/google/android/apps/dashclock/api/ExtensionData.java#L75).
+Since we need to maintain compatibility with respect to variances in CMSDK vs CM Framework versions, and we can't rely on runtime stubs like AOSP, we've adopted a [[Concierge]] concept for any parcels which are sent over IPC. The Concierge provides a header that is fairly straightforward and is generously borrowed from the implementation in [DashClock](https://github.com/romannurik/dashclock/blob/8d9581d410a2f488d30cfb5a5525630e3f54160b/api/src/main/java/com/google/android/apps/dashclock/api/ExtensionData.java#L75). 
 
 A quick example for a Dummy object is shown below:
 
@@ -164,11 +164,9 @@ public class DummyObject implements Parcelable {
      * Unflatten the DummyObject from a parcel.
      */
     public DummyObject(Parcel parcel) {
-        // Read parcelable version, make sure to define explicit changes
-        // within {@link Build.PARCELABLE_VERSION);
-        int parcelableVersion = parcel.readInt();
-        int parcelableSize = parcel.readInt();
-        int startPosition = parcel.dataPosition();
+        // Read parcelable version via the Concierge
+        ParcelInfo parcelInfo = Concierge.receiveParcel(parcel);
+        int parcelableVersion = parcelInfo.getParcelVersion();
 
         // Pattern here is that all new members should be added to the end of
         // the writeToParcel method. Then we step through each version, until the latest
@@ -179,22 +177,14 @@ public class DummyObject implements Parcelable {
             }
         }
 
-        // We set the data position so the receiving end knows our length and start
-        // explicitly
-        parcel.setDataPosition(startPosition + parcelableSize);
+        // Complete parcel info for the concierge
+        parcelInfo.complete();
     }
 
    @Override
     public void writeToParcel(Parcel out, int flags) {
-        // Write parcelable version, make sure to define explicit changes
-        // within {@link Build.PARCELABLE_VERSION);
-        out.writeInt(Build.PARCELABLE_VERSION);
-
-        // Inject a placeholder that will store the parcel size from this point on
-        // (not including the size itself).
-        int sizePosition = out.dataPosition();
-        out.writeInt(0);
-        int startPosition = out.dataPosition();
+        // Tell the concierge to prepare the parcel
+        ParcelInfo parcelInfo = Concierge.prepareParcel(out);
 
         // ==== APRICOT =====
         if (someMember != null) {
@@ -204,16 +194,11 @@ public class DummyObject implements Parcelable {
             out.writeInt(0);
         }
 
-        // Go back and write size
-        int parcelableSize = out.dataPosition() - startPosition;
-        out.setDataPosition(sizePosition);
-        out.writeInt(parcelableSize);
-        out.setDataPosition(startPosition + parcelableSize);
+        // Complete the parcel info for the concierge
+        parcelInfo.complete();
     }
 }
 ```
-
-The common pattern that should be applied here is that we always need to respect [Build.PARCELABLE_VERSION](https://github.com/CyanogenMod/cm_platform_sdk/blob/cm-12.1/src/java/cyanogenmod/os/Build.java#L39), and it should be the first item written and read **ALWAYS**. This makes sure that the rest of the pattern of writing size and writing start position is followed correctly. On the receiving end, you can then unravel the parcel incrementally based off of the API version and how long each Parcelable itself is.
 
 ## **Providing Tests and viewing code coverage**
 
