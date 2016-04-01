@@ -1,4 +1,4 @@
-## Concierge Concept
+## Concept
   The CMSDK consumer library is built as a static jar, so any consumer of it can end up in
   a scenario where their client (apk) is utilizing a protocol that is either newer or older than
   what is supported by the framework in CyanogenMod on whatever device they're running on.
@@ -9,7 +9,7 @@
 
   To work around this you need to inject parcel headers as per the example of [DashClock](https://github.com/romannurik/dashclock/blob/8d9581d410a2f488d30cfb5a5525630e3f54160b/api/src/main/java/com/google/android/apps/dashclock/api/ExtensionData.java#L75) by Roman Nurik. 
 
-## Concierge model
+## Model
 
   To inject the parcel header, Concierge writes a few items in the first few datapositions of the Parcel, most
   notably, it writes the [PARCELABLE_VERSION](https://github.com/CyanogenMod/cm_platform_sdk/blob/cm-13.0/src/java/cyanogenmod/os/Concierge.java#L69):
@@ -39,7 +39,7 @@
      mStartPosition = parcel.dataPosition();
 ```
  
-## Concierge Usage
+## Usage
 
   Since Concierge handles your parcels and makes sure they
   get marshalled and unmarshalled correctly when cross IPC
