@@ -15,28 +15,28 @@
   notably, it writes the [PARCELABLE_VERSION](https://github.com/CyanogenMod/cm_platform_sdk/blob/cm-13.0/src/java/cyanogenmod/os/Concierge.java#L69):
 
 ```java
-            // Write parcelable version, make sure to define explicit changes
-            // within {@link #PARCELABLE_VERSION);
-            mParcel.writeInt(mParcelableVersion);
+     // Write parcelable version, make sure to define explicit changes
+     // within {@link #PARCELABLE_VERSION);
+     mParcel.writeInt(mParcelableVersion);
 
-            // Inject a placeholder that will store the parcel size from this point on
-            // (not including the size itself).
-            mSizePosition = parcel.dataPosition();
-            mParcel.writeInt(0);
-            mStartPosition = parcel.dataPosition();
+     // Inject a placeholder that will store the parcel size from this point on
+     // (not including the size itself).
+     mSizePosition = parcel.dataPosition();
+     mParcel.writeInt(0);
+     mStartPosition = parcel.dataPosition();
 ```
 
   To inversely read it, Concierge fetches the parcelable version for you by reading the injected header
   and providing you a simple interface to fetch it through.
 
 ```java
-            mParcel = parcel;
-            // Read {@link #PARCELABLE_VERSION) from the header
-            mParcelableVersion = parcel.readInt();
-            // Get the size
-            mParcelableSize = parcel.readInt();
-            // Get the expected start position per parcel nesting
-            mStartPosition = parcel.dataPosition();
+     mParcel = parcel;
+     // Read {@link #PARCELABLE_VERSION) from the header
+     mParcelableVersion = parcel.readInt();
+     // Get the size
+     mParcelableSize = parcel.readInt();
+     // Get the expected start position per parcel nesting
+     mStartPosition = parcel.dataPosition();
 ```
  
 ## Concierge Usage
