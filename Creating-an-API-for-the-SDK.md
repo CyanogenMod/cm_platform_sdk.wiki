@@ -221,12 +221,6 @@ If you do however want to modify the underlying API and method signatures for th
 
 This will generate [cm_current.txt](https://github.com/CyanogenMod/cm_platform_sdk/blob/cm-12.1/api/cm_current.txt), which is a api text file based off the stubs in the `$OUT` directory. Once you've made these changes, and generated the api text, you need to then further prepare them for release.
 
-To generate api text file for the latest release api version:
-
-`make update-cm-prebuilts-latest-public-api`
-
-This will update the `prebuilts/cmsdk/api/N.txt` file (where N is api level).
-
 ## **Contributing docs**
 
 Documentation updates have mostly been automated. While on the current branch in the CM SDK project, from the root android build directory, run a make for documentation on the sdk.
