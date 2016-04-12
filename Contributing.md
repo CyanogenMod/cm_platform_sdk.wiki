@@ -1,5 +1,3 @@
-# **Contributing**
-
 ## **Setting up to Contribute**
 
 Once you've completed a full build for your device, start a branch under `vendor/cmsdk/` via
