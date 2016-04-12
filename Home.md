@@ -8,7 +8,7 @@ The Platform SDK provides a set of APIs that give you easy access to a variety o
 
 * [[Setup for Development]]
 * [[API Guides]]
-* [[Creating an API for the SDK]]
+* [[Contributing]]
 
 # Examples
 * [Sample code](https://github.com/CyanogenMod/cm_platform_sdk/tree/cm-13.0/samples)
