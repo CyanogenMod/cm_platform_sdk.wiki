@@ -10,7 +10,8 @@ To invoke, make the target for cmsdk test coverage from the root of the tree:
 
 The resulting html page will be within `$OUT/host/<host arch>/cmsdk-api-coverage` as `test-coverage.html`
 
-Likewise, you can view the routinely updated and hosted test coverage here: [CMSDK Test Coverage](https://cyanogenmod.github.io/cm_platform_sdk/reference/test-coverage.html)
+Likewise, you can view the routinely updated and hosted test coverage here: 
+[CMSDK Test Coverage](https://cyanogenmod.github.io/cm_platform_sdk/reference/test-coverage.html)
 
 ## Parceling
 Since we need to maintain compatibility with respect to variances in CMSDK vs CM Framework versions, and we can't rely on runtime stubs like AOSP, we've adopted a "header" for any parcels which are sent over IPC. This header is fairly straightforward and is generously borrowed from the implementation in [DashClock](https://github.com/romannurik/dashclock/blob/8d9581d410a2f488d30cfb5a5525630e3f54160b/api/src/main/java/com/google/android/apps/dashclock/api/ExtensionData.java#L75). 
