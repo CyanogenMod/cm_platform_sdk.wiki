@@ -10,7 +10,8 @@ To invoke, make the target for cmsdk test coverage from the root of the tree:
 
 The resulting html page will be within `$OUT/host/<host arch>/cmsdk-api-coverage` as `test-coverage.html`
 
-Likewise, you can view the routinely updated and hosted test coverage here: 
+Likewise, you can view the routinely updated and hosted test coverage here:
+
 [CMSDK Test Coverage](https://cyanogenmod.github.io/cm_platform_sdk/reference/test-coverage.html)
 
 ## Parceling
