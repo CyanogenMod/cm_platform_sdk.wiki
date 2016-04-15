@@ -12,7 +12,7 @@
 ## Model
 
   To inject the parcel header, Concierge writes a few items in the first few datapositions of the Parcel, most
-  notably, it writes the [PARCELABLE_VERSION](https://github.com/CyanogenMod/cm_platform_sdk/blob/cm-13.0/src/java/cyanogenmod/os/Concierge.java#L69):
+  notably, it writes the [PARCELABLE_VERSION](https://github.com/CyanogenMod/cm_platform_sdk/blob/cm-13.0/sdk/src/java/cyanogenmod/os/Concierge.java#L69):
 
 ```java
      // Write parcelable version, make sure to define explicit changes
