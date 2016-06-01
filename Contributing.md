@@ -28,7 +28,7 @@ What's beneficial of Android's ServiceManager implementation, which itself was a
 
 ![Overview](http://android.tgbus.com/Android/UploadFiles_4504/200901/20090107090608821.jpg)
 
-Implementation like the WIFI_SERVICE which extends the base class [SystemService](https://github.com/android/platform_frameworks_base/blob/master/services/core/java/com/android/server/SystemService.java), utilize this service start to publish an internal service back to ServiceManager as Binder Services via [SystemService#publishBinderService](https://github.com/android/platform_frameworks_base/blob/master/services/core/java/com/android/server/SystemService.java#L163).
+Implementation like the WIFI_SERVICE which extends the base class [CMSystemService](https://github.com/CyanogenMod/cm_platform_sdk/blob/cm-13.0/cm/lib/main/java/org/cyanogenmod/platform/internal/CMSystemService.java), utilize this service start to publish an internal service back to ServiceManager as Binder Services via [SystemService#publishBinderService](https://github.com/android/platform_frameworks_base/blob/master/services/core/java/com/android/server/SystemService.java#L163).
 
 This allows any 3rd party to retrieve the binder service via [ServiceManager#getService](https://github.com/android/platform_frameworks_base/blob/master/core/java/android/os/ServiceManager.java#L49), and interact with it as they please while the OS handles the system services lifecycle.
 
@@ -40,10 +40,10 @@ For further details on Android's IPC framework, see [this wonderful presentation
 
 The CM SDK was set up to be as simple as possible when needing to include new functionality. The approach should be one where interface AIDL's are shared between the sdk available to 3rd parties and the platform library.
 
-First, create a [Service]() which extends [SystemService]() within the library project `cm/lib/main/java/` under the `org.cyanogenmod.platform.internal` namespace.
+First, create a [Service]() which extends [CMSystemService]() within the library project `cm/lib/main/java/` under the `org.cyanogenmod.platform.internal` namespace.
 
 ```java
-    public DummyExampleService extends SystemService {
+    public DummyExampleService extends CMSystemService {
         public DummyExampleService(Context context) {
             super(context);
         }
@@ -52,7 +52,7 @@ First, create a [Service]() which extends [SystemService]() within the library p
 
 Next, [contribute the specific namespace for the service to the CM vendor](http://review.cyanogenmod.org/#/c/96594/) and provide the [sepolicy changes to make sure your service is the right context](http://review.cyanogenmod.org/#/c/96172/).
 
-This service will be the one that's started via SystemServer, however it will not be the service which ends up being published as a binder service. For that you'll have to define a [stub implementation](http://developer.android.com/guide/components/aidl.html#Defining).
+This service will be the one that's started via CMSystemServer, however it will not be the service which ends up being published as a binder service. For that you'll have to define a [stub implementation](http://developer.android.com/guide/components/aidl.html#Defining).
 
 A simple example for an interface to be shared between processes is shown below. This interface AIDL should be created within the `cyanogenmod` (`sdk/src/java/cyanogenmod`) namespace as it will be shared with the SDK as well as the platform library.
 
@@ -63,10 +63,10 @@ A simple example for an interface to be shared between processes is shown below.
     }
 ```
 
-Now, declare an internal binder service within your SystemService which extends the interface AIDL stub and override your declared binder methods.
+Now, declare an internal binder service within your CMSystemService which extends the interface AIDL stub and override your declared binder methods.
 
 ```java
-    public DummyExampleService extends SystemService {
+    public DummyExampleService extends CMSystemService {
         public DummyExampleService(Context context) {
             super(context);
         }
