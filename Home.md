@@ -14,7 +14,7 @@ The Platform SDK provides a set of APIs that give you easy access to a variety o
 * [[Sample Code]]
 
 # API Reference
-View the Platform SDK [Java Docs] (https://cyanogenmod.github.io/cm_platform_sdk/reference/classes.html)
+View the Platform SDK [Java Docs](https://cyanogenmod.github.io/cm_platform_sdk/reference/classes.html)
 
 # Testing
 * [[Testing Guidelines]]
